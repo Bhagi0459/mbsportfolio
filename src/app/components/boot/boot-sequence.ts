@@ -59,8 +59,7 @@ export class BootSequence {
       return;
     }
 
-    const total = BootSequence.MESSAGES.length * BootSequence.STEP_MS;
-
+    // Total runtime ≈ 5s including the trailing pause on "Ready."
     BootSequence.MESSAGES.forEach((msg, i) => {
       const at = i * BootSequence.STEP_MS;
       const id = setTimeout(() => {
@@ -73,9 +72,6 @@ export class BootSequence {
       }, at);
       this.timeouts.push(id);
     });
-
-    // total ≈ 5s including the trailing pause on "Ready."
-    void total;
 
     this.destroyRef.onDestroy(() => this.timeouts.forEach(clearTimeout));
   }

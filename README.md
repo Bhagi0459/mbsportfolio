@@ -20,8 +20,13 @@ Deployed on **Vercel**.
 
 ## Tech stack
 
-- Angular 20 — Standalone Components, single-page component composition
+- Angular 20 — Standalone Components, Signals, zoneless change detection
 - RxJS
+
+## Documentation
+
+For architecture, the frontend layer, deployment, and a beginner-friendly
+glossary of the Angular concepts used here, see [`docs/`](./docs/README.md).
 
 ## Project structure
 
@@ -57,4 +62,5 @@ npm start        # ng serve, http://localhost:4200
 
 ## Deployment
 
-Deployed on Vercel as the `portfolio-ng` project.
+Deployed on Vercel as the `portfolio-ng` project — every push to `main`
+auto-deploys. See [`docs/deployment.md`](./docs/deployment.md) for details.

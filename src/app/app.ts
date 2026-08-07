@@ -43,7 +43,6 @@ function hasSeenBootThisSession(): boolean {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
-  styleUrl: './app.scss',
 })
 export class App {
   /** Gates the real site behind the boot sequence — set true once it completes/is skipped.
