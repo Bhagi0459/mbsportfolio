@@ -14,7 +14,7 @@ export const RESUME_URL = '/resumes/resume.pdf';
 export const IDENTITY = {
   name: 'Bhagya Sankar Maddela',
   role: 'Senior Angular Developer',
-  positioning: 'Enterprise Angular applications, Power BI dashboards, and legacy modernization across healthcare, financial services, and business administration domains.',
+  positioning: 'Angular-led full-stack — Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization across healthcare, financial services, and business administration; plus end-to-end personal projects on ASP.NET Core and PostgreSQL.',
   location: 'Hyderabad, India',
   availability: 'Open to new opportunities',
   yearsExperience: 5,
@@ -22,8 +22,8 @@ export const IDENTITY = {
 
 export const ABOUT_PARAGRAPHS: readonly string[] = [
   "I'm a Senior Angular Developer with 5+ years building enterprise web applications across US healthcare, financial-services, and business administration organizations. My core strength is Angular — including Signals and Standalone Components — paired with TypeScript, RxJS, and Angular Material/PrimeNG for polished, data-heavy interfaces.",
-  'Recent work includes large Electronic Medical Record (EMR) modules, metadata-driven dynamic form builders that render forms and validation logic directly from database configuration, and Power BI dashboards embedded inside Angular applications. I also work directly against .NET REST APIs and SQL Server, and have migrated legacy .NET and VB-based interfaces to modern Angular.',
-  'Outside of client work, I ship personal projects end to end — see Nimbus AI and CareerPilot below — and write about the Angular internals I use day to day.',
+  'Recent work includes large Electronic Medical Record (EMR) modules, metadata-driven dynamic form builders that render forms and validation logic directly from database configuration, and Power BI dashboards embedded inside Angular applications. I also develop and integrate .NET REST APIs, write SQL Server queries and stored procedures, and have migrated legacy .NET and VB-based interfaces to modern Angular.',
+  'Outside of client work, I ship personal projects end to end — Angular 19 on ASP.NET Core and PostgreSQL, containerized and deployed to the cloud — see Nimbus AI and CareerPilot below — and write about the Angular internals I use day to day.',
 ];
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
@@ -33,12 +33,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     period: 'Sep 2024 — Present',
     current: true,
     summary:
-      'Sole Angular developer for enterprise healthcare applications, owning frontend architecture end to end.',
+      'Sole frontend engineer for a US-based client (Caduceus USA) — owning Angular architecture and developing the .NET REST APIs, SQL Server procedures, and Power BI reporting behind it.',
     highlights: [
       'Built and maintain Electronic Medical Record (EMR) modules used by healthcare providers',
       'Designed Power BI dashboards and DAX measures, embedded directly inside Angular applications',
       'Developed SQL Server stored procedures supporting operational and reporting requirements',
-      'Integrated Angular applications with .NET REST APIs',
+      'Developed and integrated .NET REST APIs consumed by the Angular front end',
     ],
     stack: ['Angular', 'TypeScript', 'Power BI', 'DAX', 'SQL Server', '.NET REST API'],
   },
@@ -94,11 +94,16 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
   {
     id: 'backend',
-    title: 'Backend Integration',
+    title: 'Backend & Full-Stack',
     items: [
       { name: '.NET REST APIs', weight: 4 },
-      { name: 'Node.js', weight: 3 },
-      { name: 'Express.js', weight: 3 },
+      { name: 'ASP.NET Core', weight: 3 },
+      { name: 'C#', weight: 3 },
+      { name: 'Entity Framework Core', weight: 3 },
+      { name: 'PostgreSQL', weight: 3 },
+      { name: 'JWT Auth', weight: 3 },
+      { name: 'Docker', weight: 3 },
+      { name: 'Node.js / Express', weight: 3 },
     ],
   },
   {
@@ -148,7 +153,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     problem:
       'Job seekers often track applications, recruiters, and interview stages across scattered spreadsheets and notes, with no single, secure place to see progress at a glance.',
     contribution:
-      'Designed and built a full-stack platform end to end: an Angular 19 frontend (Standalone Components, Signals, computed state, an RxJS-driven search pipeline) talking to an ASP.NET Core .NET 10 REST API secured with JWT authentication, backed by PostgreSQL via EF Core. Shipped with a secure password-reset token architecture, a Dockerized API, and 39 automated frontend/backend tests, deployed across Vercel, Render, and Neon.',
+      'Designed and built a full-stack platform end to end: an Angular 19 frontend (Standalone Components, Signals, computed state, an RxJS-driven search pipeline) talking to an ASP.NET Core .NET 10 REST API secured with JWT authentication, backed by PostgreSQL via EF Core. Shipped with a secure password-reset token architecture, a Dockerized API, and 54 automated frontend/backend tests, deployed across Vercel, Render, and Neon.',
     stack: ['Angular 19', 'Signals', 'RxJS', 'ASP.NET Core', 'PostgreSQL', 'EF Core', 'Docker', 'JWT Auth'],
     links: [
       { label: 'Live demo', href: 'https://career-pilot-brown.vercel.app/' },
@@ -238,8 +243,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     problem:
       "The EMR platform needed secure, role-based patient and provider data handling across corporate health and workers' compensation workflows.",
     contribution:
-      'Built Angular modules for patient and provider workflows, Power BI dashboards with DAX measures, SQL stored procedures, and .NET API integrations, with role-based dashboard visibility.',
-    stack: ['Angular', 'Power BI', 'DAX', 'SQL Server', '.NET API'],
+      'Built Angular modules for patient and provider workflows, Power BI dashboards with DAX measures, SQL Server stored procedures, and .NET REST APIs, with role-based dashboard visibility.',
+    stack: ['Angular', 'Power BI', 'DAX', 'SQL Server', '.NET REST API'],
     links: [],
     featured: false,
   },
@@ -345,7 +350,7 @@ export const SERVICES: readonly ServiceOffer[] = [
   { title: 'Angular application development', description: 'New features, components, and full modules built on modern Angular.' },
   { title: 'Angular modernization', description: 'Migrating legacy .NET/VB interfaces and older Angular versions to Standalone Components and Signals.' },
   { title: 'Power BI integration', description: 'Dashboards and DAX measures embedded directly inside Angular applications.' },
-  { title: '.NET / REST API integration', description: 'Wiring Angular front ends cleanly to .NET or Node backends.' },
+  { title: '.NET / REST API development', description: 'Building .NET and Node REST APIs and wiring them cleanly to Angular front ends.' },
   { title: 'Dynamic form systems', description: 'Metadata-driven forms that render controls and validation from configuration, not hardcoded templates.' },
   { title: 'Bug fixing & performance', description: 'Debugging existing Angular codebases and improving change-detection performance.' },
 ];
