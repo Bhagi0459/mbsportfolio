@@ -200,12 +200,12 @@ export class HeroScene {
     screenGlow.position.set(0, 0.9, 0.7);
     lidPivot.add(screenGlow);
 
-    laptop.rotation.y = -0.38;
-    laptop.position.set(0.35, 0, 0.2);
+    laptop.rotation.y = -0.3;
+    laptop.position.set(-0.25, 0, 0.2);
 
     // ---- Desk lamp ----------------------------------------------------------------
     const lamp = new THREE.Group();
-    lamp.position.set(-2.55, 0, -1.0);
+    lamp.position.set(2.45, 0, -1.05);
     world.add(lamp);
 
     const lampMetal = new THREE.MeshStandardMaterial({ color: 0x1b1b1e, metalness: 0.7, roughness: 0.35 });
@@ -217,8 +217,8 @@ export class HeroScene {
     lamp.add(lampBase);
 
     const p0 = new THREE.Vector3(0, 0.08, 0);
-    const p1 = new THREE.Vector3(0.2, 1.75, -0.05);
-    const head = new THREE.Vector3(1.05, 2.35, 0.3);
+    const p1 = new THREE.Vector3(-0.2, 1.75, -0.05);
+    const head = new THREE.Vector3(-1.05, 2.35, 0.3);
     lamp.add(rod(p0, p1, 0.035, lampMetal), rod(p1, head, 0.03, lampMetal));
     const joint = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 20), shadeMat);
     joint.position.copy(p1);
@@ -265,7 +265,7 @@ export class HeroScene {
     // ---- Mug with steam ---------------------------------------------------------------
     const mugMat = new THREE.MeshStandardMaterial({ color: 0xff5a36, roughness: 0.45, metalness: 0.05 });
     const mug = new THREE.Group();
-    mug.position.set(2.25, 0, 1.05);
+    mug.position.set(2.05, 0, 1.15);
     world.add(mug);
     const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.21, 0.5, 32), mugMat);
     cup.position.y = 0.25;
@@ -293,7 +293,7 @@ export class HeroScene {
 
     // ---- Plant ----------------------------------------------------------------
     const plant = new THREE.Group();
-    plant.position.set(2.45, 0, -1.25);
+    plant.position.set(-2.3, 0, -1.2);
     world.add(plant);
     const pot = new THREE.Mesh(
       new THREE.CylinderGeometry(0.3, 0.22, 0.5, 32),
@@ -332,7 +332,7 @@ export class HeroScene {
     });
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(6, 4.5), poolMat);
     pool.rotation.x = -Math.PI / 2;
-    pool.position.set(-0.2, 0.005, 0.1);
+    pool.position.set(0.2, 0.005, 0.1);
     world.add(pool);
 
     // ---- Dust drifting in the lamp light ----------------------------------------------
@@ -340,7 +340,7 @@ export class HeroScene {
     const dustPos = new Float32Array(DUST * 3);
     const dustSeed = new Float32Array(DUST);
     const headWorld = head.clone().add(lamp.position);
-    const dustEnd = new THREE.Vector3(0.3, 0.3, 0.2);
+    const dustEnd = new THREE.Vector3(-0.3, 0.3, 0.2);
     for (let i = 0; i < DUST; i++) {
       const t = Math.random();
       const spread = 0.3 + t * 1.2;
@@ -449,15 +449,29 @@ export class HeroScene {
     window.addEventListener('pointerup', onPointerUp);
 
     // ---- Sizing --------------------------------------------------------------------
+    // Fit the camera to the props themselves (not the big shadow floor), so
+    // the lamp, laptop, mug and plant always sit fully inside the canvas.
+    const props = new THREE.Box3();
+    for (const g of [laptop, lamp, mug, plant]) props.expandByObject(g);
+    const size = props.getSize(new THREE.Vector3());
+    const center = props.getCenter(new THREE.Vector3());
+    lookAt.copy(center);
+    const viewDir = new THREE.Vector3(0.1, 0.42, 1).normalize();
+    const tilt = Math.asin(viewDir.y);
+    // Room for the pointer/drag swing: use the footprint's radius, not its width.
+    const halfW = Math.hypot(size.x, size.z) / 2;
+    const halfH = (size.y * Math.cos(tilt) + size.z * Math.sin(tilt)) / 2;
+
     const resize = () => {
       const w = host.clientWidth;
       const h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      // Pull back on narrow hosts so the whole desk stays in frame.
-      const dist = 11 / Math.min(1, Math.max(camera.aspect, 0.6));
-      camera.position.set(0.8, dist * 0.42, dist);
+      const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const tanH = tanV * camera.aspect;
+      const dist = Math.max(halfW / tanH, halfH / tanV) * 1.04;
+      camera.position.copy(center).addScaledVector(viewDir, dist);
       camera.lookAt(lookAt);
       camera.updateProjectionMatrix();
       if (!running) render();

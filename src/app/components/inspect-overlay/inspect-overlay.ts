@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 
 /** Elements the inspector will snap to — the nearest match under the pointer wins. */
-const TARGETS = 'h1, h2, h3, .btn, .chip, .pill, .word-pill, .stack-icon, .mk-link, .tile, img';
+// Small, meaningful elements only — big tiles already have their own spotlight.
+const TARGETS = 'h1, h2, h3, .btn, .chip, .pill, .word-pill, .stack-icon, .mk-link, .top-link';
+/** Breathing room between the element and the corner brackets. */
+const PAD = 8;
 
 /**
  * Designer-tool cursor layer, shown on fine pointers only:
- * - an "inspect" box (like a design tool's selection) that glides onto
- *   whatever element is under the pointer, with corner handles and a
- *   `tag.class  W × H` label;
+ * - four thin gold corner brackets that glide onto the heading, button or
+ *   chip under the pointer, with a small `tag · W × H` label;
  * - a trailing ring that follows the cursor and swells over links/buttons.
  *
  * Purely decorative and pointer-events: none, so it never blocks clicks.
@@ -40,10 +42,8 @@ const TARGETS = 'h1, h2, h3, .btn, .chip, .pill, .word-pill, .stack-icon, .mk-li
       position: absolute;
       left: 0;
       top: 0;
-      border: 1px solid var(--inspect);
-      background: color-mix(in srgb, var(--inspect) 6%, transparent);
       opacity: 0;
-      transition: opacity 200ms ease;
+      transition: opacity 250ms ease;
       will-change: transform, width, height;
     }
     .box.show {
@@ -51,31 +51,32 @@ const TARGETS = 'h1, h2, h3, .btn, .chip, .pill, .word-pill, .stack-icon, .mk-li
     }
     .h {
       position: absolute;
-      width: 7px;
-      height: 7px;
-      background: #fff;
-      border: 1px solid var(--inspect);
+      width: 12px;
+      height: 12px;
+      border: 0 solid var(--accent);
     }
-    .tl { left: -4px; top: -4px; }
-    .tr { right: -4px; top: -4px; }
-    .bl { left: -4px; bottom: -4px; }
-    .br { right: -4px; bottom: -4px; }
+    .tl { left: 0; top: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 4px; }
+    .tr { right: 0; top: 0; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 4px; }
+    .bl { left: 0; bottom: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 4px; }
+    .br { right: 0; bottom: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 4px; }
     .label {
       position: absolute;
-      left: -1px;
-      top: -24px;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: var(--inspect);
-      color: #fff;
+      left: 0;
+      top: -22px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       line-height: 16px;
       white-space: nowrap;
     }
     .label.below {
       top: auto;
-      bottom: -24px;
+      bottom: -22px;
     }
     .ring {
       position: absolute;
@@ -145,7 +146,7 @@ export class InspectOverlay {
 
     const describe = (el: Element, w: number, h: number) => {
       const cls = [...el.classList].find((c) => !['reveal', 'is-visible', 'tile', 'is-tilting', 'seq'].includes(c));
-      return `${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}  ${Math.round(w)} × ${Math.round(h)}`;
+      return `${cls ?? el.tagName.toLowerCase()} · ${Math.round(w)} × ${Math.round(h)}`;
     };
 
     const frame = () => {
@@ -165,11 +166,11 @@ export class InspectOverlay {
         return;
       }
       const r = target.getBoundingClientRect();
-      const k = 0.25;
-      cur.x += (r.left - cur.x) * k;
-      cur.y += (r.top - cur.y) * k;
-      cur.w += (r.width - cur.w) * k;
-      cur.h += (r.height - cur.h) * k;
+      const k = 0.22;
+      cur.x += (r.left - PAD - cur.x) * k;
+      cur.y += (r.top - PAD - cur.y) * k;
+      cur.w += (r.width + PAD * 2 - cur.w) * k;
+      cur.h += (r.height + PAD * 2 - cur.h) * k;
       box.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
       box.style.width = `${cur.w}px`;
       box.style.height = `${cur.h}px`;
@@ -178,7 +179,7 @@ export class InspectOverlay {
       if (target !== lastLabelFor) {
         lastLabelFor = target;
         label.textContent = describe(target, r.width, r.height);
-        label.classList.toggle('below', r.top < 90);
+        label.classList.toggle('below', r.top < 100);
       }
     };
 

@@ -3,7 +3,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
   grid-template-areas:
-    'story story story edu'
+    'story story story story'
     'f1    f2    f3    edu';
 }
 
@@ -13,6 +13,26 @@
 
 .t-story {
   grid-area: story;
+}
+
+// Wide story tile reads as an editorial spread: the lead statement on the
+// left, the supporting paragraphs on the right.
+@media (min-width: 961px) {
+  .t-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .t-story p.first {
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+
+  .t-story p:not(.first) {
+    grid-column: 2;
+  }
 }
 
 .t-story p {
@@ -93,7 +113,7 @@
 .edu-degree {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -126,9 +146,6 @@
       'edu   edu   edu';
   }
 
-  .t-edu {
-    min-height: 200px;
-  }
 }
 
 @media (max-width: 620px) {

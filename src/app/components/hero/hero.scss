@@ -31,8 +31,8 @@
   gap: var(--gap);
   grid-template-areas:
     'intro intro intro photo'
-    'intro intro intro photo'
-    'years loc   now   now'
+    'intro intro intro years'
+    'loc   now   now   now'
     'stack stack stack resume';
 }
 
@@ -56,7 +56,8 @@
 // The 3D scene fills the right side of the intro tile; text sits above it.
 .scene {
   position: absolute;
-  inset: -8% -10% -8% 52%;
+  // Top-right, beside the stacked name and above the pill/buttons row.
+  inset: 2% 0 36% 40%;
   z-index: 0;
 }
 
@@ -146,7 +147,10 @@ h1 {
 }
 
 .name {
-  font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -230,13 +234,14 @@ h1 {
 .t-photo {
   grid-area: photo;
   padding: 0 !important;
-  min-height: 300px;
+  min-height: 0;
 }
 
 .t-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 22%;
   filter: saturate(0.95);
   transition:
     transform 1.2s var(--ease-out),
@@ -318,37 +323,95 @@ h1 {
 // ---- Years -----------------------------------------------------------------
 .t-years {
   grid-area: years;
+  position: relative;
   justify-content: space-between;
-  background: var(--accent);
-  border-color: transparent !important;
-  color: var(--accent-ink);
+  gap: 0.35rem;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(var(--accent-rgb), 0.28), transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%),
+    var(--surface);
 }
 
-.t-years .tile-label,
-.t-years .caption {
-  color: var(--accent-ink);
-  opacity: 0.75;
+// Slow-turning gold ring behind the number.
+.t-years::after {
+  content: '';
+  position: absolute;
+  right: -34%;
+  top: -30%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--accent-rgb), 0.45);
+  animation: years-spin 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes years-spin {
+  to {
+    rotate: 1turn;
+  }
 }
 
 .big-num {
-  margin: 0.25rem 0 0;
+  display: flex;
+  align-items: flex-start;
+  margin: 0.4rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 6vw, 4.6rem);
+  font-size: clamp(3.6rem, 6.4vw, 5.2rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--accent-ink);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
 }
 
-.big-num sup {
+.big-num .num {
+  min-width: 0.62em;
+  background: linear-gradient(160deg, var(--text) 20%, var(--accent) 75%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.big-num .plus {
+  margin-left: 0.04em;
   font-size: 0.5em;
-  vertical-align: super;
+  color: var(--accent);
 }
 
 .caption {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.years-track {
+  display: flex;
+  gap: 5px;
+  margin-top: 0.6rem;
+}
+
+.seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background-color 400ms var(--ease-out), box-shadow 400ms var(--ease-out);
+}
+
+.seg.on {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45);
+}
+
+.years-ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
 }
 
 // ---- Location --------------------------------------------------------------
@@ -458,47 +521,132 @@ h1 {
 }
 
 // ---- Resume ----------------------------------------------------------------
+.open-to {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--border);
+}
+
+.open-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.open-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.08);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.place::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+// ---- Résumé ------------------------------------------------------------------
 .t-resume {
   grid-area: resume;
   justify-content: space-between;
-  background: var(--accent-2);
+  gap: 0.9rem;
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    var(--accent-2);
   border-color: transparent !important;
   color: var(--accent-2-ink);
 }
 
-.t-resume .tile-label {
-  color: var(--accent-2-ink);
-  opacity: 0.7;
+.resume-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.resume-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
+.t-resume .tile-label {
+  color: var(--accent-2-ink);
+  opacity: 0.75;
+}
+
+.resume-meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
 }
 
 .resume-text {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
-.resume-arrow {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--accent-2-ink);
-  color: var(--accent-2);
-  transition: transform var(--dur-base) var(--ease-out);
+.resume-actions {
+  display: flex;
+  gap: 0.45rem;
 }
 
-.t-resume:hover .resume-arrow {
-  transform: translateY(4px) rotate(-8deg);
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent-2-ink) 45%, transparent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-2-ink);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+
+.resume-btn:hover {
+  translate: 0 -2px;
+  background: color-mix(in srgb, var(--accent-2-ink) 12%, transparent);
+}
+
+.resume-btn.solid {
+  background: var(--accent-2-ink);
+  border-color: transparent;
+  color: var(--accent-2);
+}
+
+.resume-btn.solid:hover {
+  background: var(--accent-2-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-years::after {
+    animation: none;
+  }
 }
 
 // ---- Marquee ---------------------------------------------------------------
@@ -554,7 +702,7 @@ h1 {
 // ---- Responsive ------------------------------------------------------------
 @media (max-width: 960px) {
   .scene {
-    inset: -10% -18% -10% 42%;
+    inset: 2% 0 36% 44%;
     opacity: 0.75;
   }
 
@@ -563,8 +711,7 @@ h1 {
     grid-template-areas:
       'intro intro'
       'photo years'
-      'photo loc'
-      'now   now'
+      'loc   now'
       'stack stack'
       'resume resume';
   }
@@ -580,8 +727,8 @@ h1 {
     grid-auto-rows: auto;
     grid-template-areas:
       'intro intro'
-      'photo photo'
-      'years loc'
+      'photo years'
+      'loc   loc'
       'now   now'
       'stack stack'
       'resume resume';
@@ -589,12 +736,18 @@ h1 {
 
   .t-photo {
     min-height: 0;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
   }
 
-  .t-intro {
-    min-height: 520px;
-    justify-content: flex-end;
+  .photo-tag {
+    display: none;
+  }
+
+  // The desk gets its own band at the top; the text starts below it.
+  .bento > .t-intro {
+    min-height: 0;
+    padding-top: 260px;
+    justify-content: flex-start;
   }
 
   .status {
@@ -604,7 +757,8 @@ h1 {
   }
 
   .scene {
-    inset: -12% -24% 60% -24%;
+    inset: 46px 0 auto 0;
+    height: 210px;
     opacity: 1;
   }
 
