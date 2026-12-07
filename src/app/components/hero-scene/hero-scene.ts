@@ -100,7 +100,9 @@ export class HeroScene {
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Variance shadow maps blur nicely, so the desk shadows fall off softly
+    // instead of ending in hard dark edges.
+    renderer.shadowMap.type = THREE.VSMShadowMap;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -254,8 +256,9 @@ export class HeroScene {
     spot.position.copy(bulb.position);
     spot.castShadow = true;
     spot.shadow.mapSize.set(1024, 1024);
-    spot.shadow.bias = -0.0004;
-    spot.shadow.radius = 4;
+    spot.shadow.bias = -0.0006;
+    spot.shadow.radius = 14;
+    spot.shadow.blurSamples = 20;
     lamp.add(spot);
     const spotTarget = new THREE.Object3D();
     spotTarget.position.copy(aim);
@@ -316,7 +319,7 @@ export class HeroScene {
     }
 
     // ---- Floor: shadows only, plus a fake warm pool of lamplight ----------------------
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.5 });
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.32 });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
@@ -384,7 +387,7 @@ export class HeroScene {
       mugMat.color.set(css.getPropertyValue('--accent-2').trim() || '#ff5a36');
       hemi.intensity = light ? 1.1 : 0.35;
       scene.environmentIntensity = light ? 0.9 : 0.35;
-      floorMat.opacity = light ? 0.22 : 0.5;
+      floorMat.opacity = light ? 0.13 : 0.32;
       poolMat.opacity = light ? 0.12 : 0.35;
       renderer.toneMappingExposure = light ? 1.05 : 1.15;
       if (!running) render();

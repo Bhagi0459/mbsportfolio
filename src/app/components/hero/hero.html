@@ -13,15 +13,7 @@
 
         <h1>
           <span class="hi">Hi, I'm</span>
-          <span class="name">
-            @for (w of nameWords(); track $index; let last = $last) {
-              @if (last) {
-                <em>{{ w }}</em>
-              } @else {
-                <span>{{ w }} </span>
-              }
-            }
-          </span>
+          <span class="name"><span class="first">{{ firstName() }} </span><em>{{ lastName() }}</em></span>
         </h1>
 
         <p class="i-build">
@@ -68,14 +60,7 @@
           <span class="num">{{ yearsShown() }}</span><span class="plus">+</span>
         </p>
         <p class="caption">years shipping enterprise Angular</p>
-        <div class="years-track" aria-hidden="true">
-          @for (y of yearMarks(); track y; let i = $index) {
-            <span class="seg" [class.on]="i < yearsShown()" [style.--i]="i"></span>
-          }
-        </div>
-        <div class="years-ends" aria-hidden="true">
-          <span>{{ yearMarks()[0] }}</span><span>Now</span>
-        </div>
+        <span class="since">Since {{ yearMarks()[0] }}</span>
       </div>
 
       <!-- Location + live clock -->
