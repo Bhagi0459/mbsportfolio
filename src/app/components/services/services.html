@@ -1,4 +1,4 @@
-<section id="services" class="section-divider">
+<section id="services">
   <div class="section-inner">
     <app-section-heading
       index="06 — Freelance"
@@ -8,19 +8,20 @@
 
     <div class="offer-grid">
       @for (service of services(); track service.title; let i = $index) {
-        <div class="offer reveal" [appReveal]="i">
+        <div class="offer reveal" [appReveal]="i" appSpotlight>
+          <span class="offer-num">0{{ i + 1 }}</span>
           <h3>{{ service.title }}</h3>
           <p>{{ service.description }}</p>
         </div>
       }
     </div>
 
-    <div class="marketplaces reveal" [appReveal]="services().length">
+    <div class="marketplaces reveal" [appReveal]="services().length" appSpotlight>
       <span class="mk-label">Find me on</span>
       <div class="mk-links">
         @for (m of marketplaces(); track m.platform) {
           <a [href]="m.href" target="_blank" rel="noopener" class="mk-link">
-            {{ m.platform }} <span>{{ m.handle }}</span>
+            <strong>{{ m.platform }}</strong> <span>{{ m.handle }}</span> ↗
           </a>
         }
       </div>

@@ -1,61 +1,108 @@
 .posts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  grid-auto-flow: dense;
 }
 
 .post {
   display: flex;
   flex-direction: column;
-  padding: 24px;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+  gap: 0.6rem;
+  padding: clamp(18px, 2.2vw, 26px);
+  min-height: 230px;
 }
 
 .post:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
+  translate: 0 -4px;
+}
+
+// The newest post gets the big tile.
+.lead-post {
+  grid-column: span 2;
+  grid-row: span 2;
+  background:
+    radial-gradient(80% 70% at 0% 100%, rgba(var(--accent-2-rgb), 0.22), transparent 60%),
+    var(--surface);
+}
+
+.post.lead-post h3 {
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  margin-top: auto;
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .post-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-2);
-  margin-bottom: 12px;
+  color: var(--text-faint);
+}
+
+.post-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.post:hover .post-arrow {
+  transform: rotate(45deg);
+  background: var(--accent-2);
+  border-color: transparent;
+  color: var(--accent-2-ink);
 }
 
 .post h3 {
-  font-size: 1.0625rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-  line-height: 1.35;
+  line-height: 1.2;
 }
 
 .post p {
-  font-size: 0.875rem;
-  flex: 1;
-  margin-bottom: 16px;
+  font-size: 0.9rem;
+  margin: 0;
 }
 
 .post-cta {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--accent-strong);
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 960px) {
   .posts {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lead-post {
+    grid-row: auto;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .posts {
     grid-template-columns: 1fr;
+  }
+
+  .lead-post {
+    grid-column: auto;
   }
 }

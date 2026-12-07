@@ -30,6 +30,10 @@ const ICON_KEYS: Readonly<Record<string, string>> = {
   scss: 'scss',
   'node.js': 'nodejs',
   git: 'git',
+  'generative ai': 'ai',
+  'llm apis': 'ai',
+  'llm api integration': 'ai',
+  'groq api': 'ai',
   postman: 'postman',
 };
 
@@ -46,6 +50,18 @@ const ICON_KEYS: Readonly<Record<string, string>> = {
   host: { style: 'display: contents' },
   template: `
     @switch (key()) {
+      @case ('ai') {
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <defs>
+            <linearGradient id="ai-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2c14e" />
+              <stop offset="1" stop-color="#ff5a36" />
+            </linearGradient>
+          </defs>
+          <path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9L10 2.5z" fill="url(#ai-grad)" />
+          <path d="M18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z" fill="#ffd97a" />
+        </svg>
+      }
       @case ('angular') {
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M12 2l9 3.2-1.4 12L12 22 3.4 17.2 2 5.2 12 2z" fill="#DD0031" />

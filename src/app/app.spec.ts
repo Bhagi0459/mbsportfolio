@@ -18,7 +18,6 @@ describe('App', () => {
 
   it('should render the hero name', () => {
     const fixture = TestBed.createComponent(App);
-    fixture.componentInstance.onBootComplete();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Bhagya Sankar');

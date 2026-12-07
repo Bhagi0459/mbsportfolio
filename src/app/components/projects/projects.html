@@ -1,4 +1,4 @@
-<section id="work" class="section-divider">
+<section id="work">
   <div class="section-inner">
     <app-section-heading
       index="04 — Work"
@@ -6,11 +6,12 @@
       lead="Two shipped end to end, the rest built inside enterprise codebases for US healthcare, financial-services, and administration clients."
     />
 
-    <!-- Featured: personal projects shipped end to end -->
+    <!-- Featured: personal projects shipped end to end, stacking on scroll -->
+    <div class="stack">
     @for (project of featuredList(); track project.id; let i = $index) {
-      <article class="feature reveal" [appReveal]="i">
+      <article class="feature reveal" [appReveal]="i" [class.flip]="i % 2 === 1" [style.--i]="i" appSpotlight>
         <div class="feature-copy">
-          <span class="kicker">{{ project.kind }} &middot; {{ project.status }}</span>
+          <span class="kicker"><span class="live-dot" aria-hidden="true"></span>{{ project.status }} &middot; {{ project.kind }}</span>
           <h3>{{ project.title }}</h3>
           <p class="tagline">{{ project.tagline }}</p>
           <p class="problem">{{ project.problem }}</p>
@@ -22,12 +23,13 @@
           </div>
           <div class="links">
             @for (link of project.links; track link.href) {
-              <a [href]="link.href" target="_blank" rel="noopener" class="btn btn-primary btn-sm" appTilt>{{ link.label }} →</a>
+              <a [href]="link.href" target="_blank" rel="noopener" [class]="$first ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm'">{{ link.label }} ↗</a>
             }
           </div>
         </div>
 
-        <div class="feature-visual panel" appTilt>
+        <div class="feature-visual">
+          <div class="window">
           @if (project.id === 'nimbus-ai') {
             <div class="panel-head">
               <span class="pdot"></span><span class="pdot"></span><span class="pdot"></span>
@@ -73,14 +75,19 @@
               </div>
             </div>
           }
+          </div>
+          @for (s of project.stack.slice(0, 3); track s; let k = $index) {
+            <span class="float-chip" [class]="'float-chip fc-' + k" aria-hidden="true"><app-tech-icon [name]="s" />{{ s }}</span>
+          }
         </div>
       </article>
     }
+    </div>
 
     <!-- Enterprise case studies -->
     <div class="grid">
       @for (project of others(); track project.id; let i = $index) {
-        <article class="card panel reveal" [appReveal]="i" [class.open]="openId() === project.id" appTilt>
+        <article class="card reveal" [appReveal]="i" [class.open]="openId() === project.id" appSpotlight>
           <button type="button" class="card-head" (click)="toggle(project.id)" [attr.aria-expanded]="openId() === project.id">
             <div>
               <span class="kicker">{{ project.kind }} &middot; {{ project.org }}</span>

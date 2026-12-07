@@ -33,8 +33,8 @@ src/
       services/portfolio-content.service.ts   # exposes the data to components
     components/                       # one folder per page section
       hero/  about/  experience/  skills/  projects/  insights/
-      services/  certifications/  contact/  nav/  footer/  boot/
-      ambient-background/
+      services/  certifications/  contact/  nav/  footer/
+      hero-scene/  skill-globe/         # the two 3D pieces
     shared/
       components/                     # small reusable building blocks
       directives/                     # behaviour attached to existing elements
@@ -78,21 +78,25 @@ Two reasons:
    a signal keeps working exactly as it does today.
 2. **Consistency with the rest of the app.** The UI state that *does*
    change at runtime (which nav link is active, which accordion is open,
-   whether the boot sequence has finished) is also signals. Using the same
+   the current light/dark theme) is also signals. Using the same
    primitive for both means there's only one reactivity model to learn in
    this codebase, not two.
 
 ## Rendering flow
 
-`app.ts` holds exactly one piece of state: `booted` (a signal). On first
-load in a browser tab, `booted` is `false`, so `app.html` renders
-`<app-boot-sequence>` — a ~5 second animated intro — instead of the real
-site. When it finishes (or the user clicks/presses a key to skip it),
-`onBootComplete()` flips `booted` to `true`, which is recorded in
-`sessionStorage` so the intro doesn't replay on every section scroll or
-soft-navigation within the same tab session. Once `booted()` is `true`,
-`app.html` renders the real page: `<app-nav>`, then every section component
-in order, then `<app-site-footer>`.
+`app.ts` holds no state. `app.html` renders `<app-nav>`, then every
+section component in order, then `<app-site-footer>`.
+
+The theme is decided before Angular starts: a small inline script in
+`index.html` reads the saved choice from `localStorage` (or the OS
+`prefers-color-scheme`) and sets `<html data-theme="...">`, so the first
+paint is already in the right colours. `ThemeService` then picks up that
+value as a signal and keeps the attribute and `localStorage` in sync when
+the user toggles it in the nav.
+
+The hero's WebGL scene loads Three.js with a dynamic `import('three')`
+after first render, so Three.js ships as a separate lazy chunk and never
+delays the initial page.
 
 Each section is a single component (`Hero`, `About`, `Experience`, …)
 rendered as a `<section id="...">` — the `id` is what the nav bar's

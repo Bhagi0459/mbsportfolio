@@ -1,33 +1,69 @@
 .site-footer {
-  padding-block: 32px;
+  position: relative;
+  z-index: 1;
+  padding: 0 0 28px;
+  overflow: hidden;
+}
+
+.site-footer .section-inner {
+  perspective: 900px;
+}
+
+// Extruded 3D wordmark: stacked text-shadows build the depth, and the
+// whole word leans back on a 3D plane.
+.giant {
+  margin: 0 0 -0.08em;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 22vw, 18rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: var(--surface);
+  user-select: none;
+  transform: rotateX(32deg);
+  transform-origin: 50% 100%;
+  text-shadow:
+    0 1px 0 var(--border),
+    0 2px 0 var(--border),
+    0 3px 0 var(--border),
+    0 4px 0 var(--border-strong),
+    0 5px 0 var(--border-strong),
+    0 6px 0 var(--border-strong),
+    0 7px 0 var(--border-strong),
+    0 8px 0 var(--text-faint),
+    0 24px 40px rgba(var(--accent-rgb), 0.35);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.giant:hover {
+  transform: rotateX(8deg);
+}
+
+.giant span {
+  color: var(--accent);
 }
 
 .inner {
   display: flex;
-  align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-faint);
+  gap: 0.75rem 1.5rem;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
-.inner a {
-  color: var(--text-faint);
-  transition: color var(--dur-fast) var(--ease-out);
+.top-link {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.inner a:hover {
-  color: var(--accent-strong);
-}
-
-.sep {
-  margin-right: auto;
-}
-
-@media (max-width: 560px) {
-  .sep {
-    margin-right: 0;
-  }
+.top-link:hover {
+  border-color: var(--accent);
 }

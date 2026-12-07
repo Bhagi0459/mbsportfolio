@@ -1,5 +1,6 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { ScrollToDirective } from '../../shared/directives/scroll-to.directive';
+import { ThemeService } from '../../core/services/theme.service';
 
 interface NavLink {
   readonly id: string;
@@ -20,10 +21,10 @@ export class Nav implements AfterViewInit {
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
     { id: 'work', label: 'Work' },
-    { id: 'insights', label: 'Insights' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'insights', label: 'Writing' },
   ];
 
+  readonly theme = inject(ThemeService);
   readonly isOpen = signal(false);
   readonly activeId = signal<string>('');
   readonly scrolled = signal(false);

@@ -11,7 +11,7 @@ directives that give the site its feel, and the styling system.
   throughout — no `NgModule` anywhere in the app.
 - **Signals** for all state, both static content (via
   `PortfolioContentService`) and local UI state (accordion open/closed,
-  nav scroll position, boot progress).
+  nav scroll position, theme).
 - **Zoneless change detection** (`provideZonelessChangeDetection()`) with
   `ChangeDetectionStrategy.OnPush` set on every component.
 - **RxJS** is a listed dependency but isn't actually used for anything in
@@ -27,10 +27,12 @@ together in [`app.html`](../src/app/app.html):
 
 | Component | Section | Notable behaviour |
 |---|---|---|
-| `BootSequence` | intro overlay | ~5s animated splash, skippable, respects `prefers-reduced-motion`, shown once per browser tab session |
-| `AmbientBackground` | fixed background layer | Decorative dot-grid + glow blobs behind every section |
-| `Nav` | sticky top bar | Scroll-spy (highlights the current section) via `IntersectionObserver`; collapses to a hamburger menu on mobile |
-| `Hero` | `#home` | Entry animation sequenced via a `--seq` CSS custom property per element |
+| `Nav` | floating pill bar | Scroll-spy (highlights the current section) via `IntersectionObserver`; light/dark theme toggle; collapses to a menu on mobile |
+| `Hero` | `#home` | Bento grid of tiles (intro, photo, experience, live IST clock, current role, stack, résumé) with a 3D flip-up entrance sequenced by `--seq`, plus an infinite tech marquee |
+| `HeroScene` | inside the hero intro tile | Three.js desk scene, lazy-loaded: a laptop whose lid opens on load and whose screen (a canvas texture drawn by `laptop-screen.ts`) types an Angular + GenAI component then runs `ng build`, an EF Core SQL Server migration and the API; a desk lamp with soft shadows (click to switch), a steaming mug, a plant and drifting dust. Follows the pointer, drag to turn, reacts to scroll, pauses off-screen, still frame under reduced motion, recolours on theme change |
+| `Manifesto` | between hero and About | Uppercase statement; each word lights up with scroll progress (all lit under reduced motion) |
+| `InspectOverlay` | fixed layer over the page | Design-tool style selection box + `tag.class W × H` label that glides onto the hovered element, plus a trailing cursor ring that grows over links. Fine pointers only, off under reduced motion, `pointer-events: none` |
+| `SkillGlobe` | inside the Skills grid | CSS-3D sphere of every skill tag (no WebGL) — drifts, follows the pointer, drag to spin |
 | `About` | `#about` | Bio paragraphs + education, from `PortfolioContentService` |
 | `Experience` | `#experience` | Accordion timeline — one role expanded at a time |
 | `Skills` | `#skills` | Grouped skill "nodes" sized by a 1–5 weight, not a fabricated percentage |
@@ -78,25 +80,27 @@ tabs), and then updates the URL hash manually via
 `history.replaceState`. The plain `href="#id"` is kept in the markup so
 things like "open in new tab" and no-JS fallback still work.
 
-### `TiltDirective` (`[appTilt]`)
+### `SpotlightDirective` (`[appSpotlight]`)
 
-A subtle pointer-following 3D tilt on card-like surfaces (skill groups,
-project cards, buttons). Reads pointer position on `pointermove`, converts
-it to a rotation angle, and writes it to two CSS custom properties
-(`--tilt-x`, `--tilt-y`) that `styles.scss` uses in a `transform:
-perspective(...) rotateX(...) rotateY(...)`. No-ops on touch devices
-(`pointer: fine` media query) and when `prefers-reduced-motion` is set.
+Turns any element into a bento tile (adds the global `.tile` class). On
+`pointermove` it writes the pointer position to `--mx` / `--my` (a soft
+radial spotlight painted by `.tile::before`) and a tilt angle to
+`--rx` / `--ry` (used by `.tile`'s `perspective() rotateX() rotateY()`
+transform), plus `--gx` for the sliding glare in `.tile::after`. Tilt
+strength scales down for wide tiles. No tilt on touch devices or under
+`prefers-reduced-motion`.
 
 ## Styling system
 
-There's a single dark theme (no light mode), defined as CSS custom
-properties at the top of [`styles.scss`](../src/styles.scss) — colours,
+There are two themes, dark (default) and light, defined as CSS custom
+properties at the top of [`styles.scss`](../src/styles.scss) under
+`[data-theme='dark']` and `[data-theme='light']` — colours, plus shared
 fonts, spacing, border radii, and motion durations. Every component's
 `.scss` file consumes these tokens rather than hardcoding values, so the
 whole site's look can be adjusted from one place.
 
-Shared, reusable class names (`.btn`, `.chip`, `.panel`, `.section-inner`,
-`.reveal`, `.tilt-surface`, `.eyebrow`) also live in the global
+Shared, reusable class names (`.btn`, `.chip`, `.tile`, `.section-inner`,
+`.reveal`, `.eyebrow`) also live in the global
 `styles.scss`, since they're used identically across many components.
 Anything specific to one section lives in that section's own `.scss` file,
 scoped automatically by Angular's view encapsulation.
@@ -106,9 +110,8 @@ scoped automatically by Angular's view encapsulation.
 - All decorative SVGs and background elements are `aria-hidden="true"`.
 - Interactive accordions (`Experience`, `Projects`) use a real `<button>`
   with `[attr.aria-expanded]` bound to the open/closed state.
-- The boot sequence has `role="status" aria-live="polite"` so screen
-  readers announce its progress messages, and it's fully skippable by
-  keyboard (any keypress) or click.
-- Motion (reveal animations, the tilt effect, the boot sequence) is
+- The theme toggle has an `aria-label` that names the theme it switches to.
+- Motion (reveal animations, the tilt effect, the 3D hero scene and skill
+  globe) is
   disabled or shortened for users with `prefers-reduced-motion: reduce`
   set at the OS level.

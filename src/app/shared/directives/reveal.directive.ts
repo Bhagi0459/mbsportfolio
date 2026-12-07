@@ -1,4 +1,4 @@
-import { DestroyRef, Directive, ElementRef, inject, input, OnInit, Renderer2 } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, inject, input, OnInit, Renderer2, RendererStyleFlags2 } from '@angular/core';
 
 /**
  * Applies a `.is-visible` class the first time the host element crosses into
@@ -26,7 +26,7 @@ export class RevealDirective implements OnInit {
 
   ngOnInit(): void {
     const host = this.el.nativeElement;
-    this.renderer.setStyle(host, '--reveal-delay', `${this.delay() * 70}ms`);
+    this.renderer.setStyle(host, '--reveal-delay', `${this.delay() * 70}ms`, RendererStyleFlags2.DashCase);
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -40,6 +40,9 @@ export class RevealDirective implements OnInit {
           if (entry.isIntersecting) {
             this.renderer.addClass(host, 'is-visible');
             observer.unobserve(host);
+            // Once the entrance has played, clear the stagger so hover/tilt
+            // transitions on the same element respond immediately.
+            setTimeout(() => this.renderer.setStyle(host, '--reveal-delay', '0ms', RendererStyleFlags2.DashCase), 1400 + this.delay() * 70);
           }
         }
       },

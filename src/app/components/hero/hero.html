@@ -1,47 +1,123 @@
 <section id="home" class="hero" [class.ready]="ready()">
-  <div class="hero-aurora" aria-hidden="true">
-    <span class="aurora-blob blob-1"></span>
-    <span class="aurora-blob blob-2"></span>
-    <span class="aurora-blob blob-3"></span>
-  </div>
-  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="section-inner">
+    <div class="bento">
+      <!-- Intro: the big tile -->
+      <div class="t-intro seq" style="--seq: 0" appSpotlight>
+        <app-hero-scene class="scene" />
+        <span class="scene-hint" aria-hidden="true">✦ Drag to turn · click the lamp</span>
 
-  <div class="section-inner hero-inner">
-    <p class="status-pill seq" style="--seq: 0">
-      <span class="status-dot"></span>
-      {{ identity().availability }}
-    </p>
+        <p class="status">
+          <span class="pulse" aria-hidden="true"></span>
+          {{ identity().availability }}
+        </p>
 
-    <h1 class="seq" style="--seq: 1">
-      <span class="line">{{ identity().name.split(' ').slice(0, 2).join(' ') }}</span>
-      <span class="line">{{ identity().name.split(' ').slice(2).join(' ') }}</span>
-    </h1>
+        <h1>
+          <span class="hi">Hi, I'm</span>
+          <span class="name">{{ firstName() }} <em>{{ lastName() }}</em></span>
+        </h1>
 
-    <p class="role seq" style="--seq: 2">{{ identity().role }}</p>
-    <p class="lead seq" style="--seq: 3">{{ identity().positioning }}</p>
+        <p class="i-build">
+          <span>I build</span>
+          <span class="word-pill" aria-live="polite">
+            @for (w of buildWords; track w; let wi = $index) {
+              <span
+                class="word"
+                [class.active]="wi === wordIndex()"
+                [class.leaving]="wi === (wordIndex() + buildWords.length - 1) % buildWords.length"
+                [attr.aria-hidden]="wi !== wordIndex()"
+              >{{ w }}</span>
+            }
+          </span>
+        </p>
 
-    <div class="actions seq" style="--seq: 4">
-      <a [href]="resumeUrl()" download class="btn btn-primary" appTilt>
-        Download résumé
-        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-          <path d="M8 2v8m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <p class="role">
+          {{ identity().role }} <span class="role-sep">/</span> Angular · .NET · GenAI
+        </p>
+
+        <div class="actions">
+          <a href="#work" appScrollTo="work" class="btn btn-primary">
+            See my work
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+              <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#contact" appScrollTo="contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Portrait -->
+      <div class="t-photo seq" style="--seq: 1" appSpotlight>
+        <img src="/images/dp.jpg" [alt]="identity().name" width="400" height="400" loading="eager" />
+        <span class="photo-shade" aria-hidden="true"></span>
+        <span class="photo-frame" aria-hidden="true"></span>
+        <span class="photo-tag"><span class="tag-dot"></span>{{ firstName().split(' ')[0] }} · {{ identity().role }}</span>
+      </div>
+
+      <!-- Years -->
+      <div class="t-years seq" style="--seq: 2" appSpotlight>
+        <span class="tile-label">Experience</span>
+        <p class="big-num">{{ identity().yearsExperience }}<sup>+</sup></p>
+        <p class="caption">years shipping enterprise Angular</p>
+      </div>
+
+      <!-- Location + live clock -->
+      <div class="t-loc seq" style="--seq: 3" appSpotlight>
+        <span class="tile-label">
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="12" cy="9.5" r="2.3" fill="currentColor" />
+          </svg>
+          Based in
+        </span>
+        <p class="loc-city">{{ city() }}</p>
+        <p class="clock"><span class="clock-dot" aria-hidden="true"></span>{{ localTime() }} IST</p>
+      </div>
+
+      <!-- Currently -->
+      <div class="t-now seq" style="--seq: 4" appSpotlight>
+        <span class="tile-label">Currently</span>
+        <p class="now-role">{{ current().role }}</p>
+        <p class="now-org">&#64; {{ current().org }}</p>
+        <p class="now-blurb">{{ current().stack.join(' · ') }}</p>
+      </div>
+
+      <!-- Stack -->
+      <div class="t-stack seq" style="--seq: 5" appSpotlight>
+        <span class="tile-label">Daily drivers</span>
+        <div class="stack-icons">
+          @for (s of coreStack; track s) {
+            <span class="stack-icon" [attr.title]="s">
+              <app-tech-icon [name]="s" />
+              <span>{{ s }}</span>
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- Resume -->
+      <a class="t-resume seq" style="--seq: 6" [href]="resumeUrl()" download appSpotlight>
+        <span class="tile-label">Résumé</span>
+        <span class="resume-row">
+          <span class="resume-text">Download<br />CV</span>
+          <span class="resume-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </span>
       </a>
-      <a href="#work" appScrollTo="work" class="btn btn-ghost" appTilt>View my work</a>
-      <a href="#contact" appScrollTo="contact" class="btn btn-ghost" appTilt>Get in touch</a>
-    </div>
-
-    <div class="meta-row seq" style="--seq: 5">
-      <span>{{ identity().yearsExperience }}+ yrs experience</span>
-      <span class="dot">&middot;</span>
-      <span>{{ identity().location }}</span>
-      <span class="dot">&middot;</span>
-      <span>Angular &middot; Power BI &middot; .NET</span>
     </div>
   </div>
 
-  <a href="#about" appScrollTo="about" class="scroll-cue seq" style="--seq: 6" aria-label="Scroll to About section">
-    <span class="scroll-cue-line"></span>
-    <span>Scroll</span>
-  </a>
+  <!-- Infinite tech marquee -->
+  <div class="marquee seq" style="--seq: 7" aria-hidden="true">
+    <div class="marquee-track">
+      @for (pass of [0, 1]; track pass) {
+        @for (s of marqueeStack; track s) {
+          <span class="m-item"><app-tech-icon [name]="s" />{{ s }}</span>
+          <span class="m-star">✦</span>
+        }
+      }
+    </div>
+  </div>
 </section>

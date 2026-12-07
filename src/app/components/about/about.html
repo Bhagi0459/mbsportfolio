@@ -1,27 +1,27 @@
-<section id="about" class="section-divider">
+<section id="about">
   <div class="section-inner">
     <app-section-heading index="01 — About" title="Enterprise front ends that hold up under real usage." />
 
-    <div class="about-grid">
-      <div class="portrait-wrap reveal" [appReveal]="0">
-        <div class="portrait">
-          <img src="/images/dp.jpg" [alt]="identity().name" width="280" height="280" loading="eager" />
-          <span class="portrait-ring"></span>
-        </div>
-        <p class="portrait-caption">{{ identity().location }}</p>
+    <div class="about-bento">
+      <div class="t-story reveal" [appReveal]="0" appSpotlight>
+        @for (para of paragraphs(); track $index) {
+          <p [class.first]="$first">{{ para }}</p>
+        }
       </div>
 
-      <div class="about-copy">
-        @for (para of paragraphs(); track $index) {
-          <p class="reveal" [appReveal]="$index + 1">{{ para }}</p>
-        }
+      @for (f of focus; track f.title; let i = $index) {
+        <div class="t-focus reveal" [appReveal]="i + 1" appSpotlight [style.--hue]="f.hue">
+          <span class="focus-emoji" aria-hidden="true">{{ f.emoji }}</span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.text }}</p>
+        </div>
+      }
 
-        <dl class="facts reveal" [appReveal]="paragraphs().length + 1">
-          <div>
-            <dt>Education</dt>
-            <dd>{{ education().degree }}<br />{{ education().school }} &middot; {{ education().period }}</dd>
-          </div>
-        </dl>
+      <div class="t-edu reveal" [appReveal]="focus.length + 1" appSpotlight>
+        <span class="tile-label">🎓 Education</span>
+        <p class="edu-degree">{{ education().degree }}</p>
+        <p class="edu-school">{{ education().school }}</p>
+        <span class="edu-period">{{ education().period }}</span>
       </div>
     </div>
   </div>

@@ -2,28 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Bhagya Sankar Maddela — Senior Angular Developer</title>
-  <meta name="description" content="Senior Angular Developer — Angular-led full-stack. Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization across healthcare, financial services, and business administration; plus full-stack projects on ASP.NET Core and PostgreSQL.">
+  <title>Bhagya Sankar Maddela — AI Full Stack Developer</title>
+  <meta name="description" content="AI Full Stack Developer — Generative AI inside enterprise Angular and .NET apps over SQL Server, Power BI dashboards, and legacy modernization across healthcare, financial services, and business administration; plus full-stack projects on ASP.NET Core and PostgreSQL.">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06070a">
+  <meta name="theme-color" content="#070707">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bhagya Sankar Maddela — Senior Angular Developer">
-  <meta property="og:description" content="Angular-led full-stack — Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization; plus full-stack projects on ASP.NET Core and PostgreSQL.">
+  <meta property="og:title" content="Bhagya Sankar Maddela — AI Full Stack Developer">
+  <meta property="og:description" content="AI full-stack — Generative AI features, Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization; plus full-stack projects on ASP.NET Core and PostgreSQL.">
   <meta property="og:site_name" content="Bhagya Sankar Maddela">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bhagya Sankar Maddela — Senior Angular Developer">
-  <meta name="twitter:description" content="Angular-led full-stack — Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization; plus full-stack projects on ASP.NET Core and PostgreSQL.">
+  <meta name="twitter:title" content="Bhagya Sankar Maddela — AI Full Stack Developer">
+  <meta name="twitter:description" content="AI full-stack — Generative AI features, Angular frontends over .NET REST APIs and SQL Server, Power BI dashboards, and legacy modernization; plus full-stack projects on ASP.NET Core and PostgreSQL.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Apply the saved (or OS) theme before first paint so there's no flash. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

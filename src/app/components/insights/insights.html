@@ -1,18 +1,21 @@
-<section id="insights" class="section-divider">
+<section id="insights">
   <div class="section-inner">
     <app-section-heading
-      index="05 — Insights"
-      title="Writing about Angular internals"
+      index="05 — Writing"
+      title="Notes on Angular internals"
       lead="Short technical breakdowns published on LinkedIn — the kind of thing I reach for on the job."
     />
 
     <div class="posts">
       @for (post of posts(); track post.title; let i = $index) {
-        <a class="post panel reveal" [appReveal]="i" [href]="post.url" target="_blank" rel="noopener">
-          <span class="post-label">{{ post.publishedLabel }}</span>
+        <a class="post reveal" [class.lead-post]="$first" [appReveal]="i" [href]="post.url" target="_blank" rel="noopener" appSpotlight>
+          <span class="post-top">
+            <span class="post-label">{{ post.publishedLabel }}</span>
+            <span class="post-arrow" aria-hidden="true">↗</span>
+          </span>
           <h3>{{ post.title }}</h3>
           <p>{{ post.excerpt }}</p>
-          <span class="post-cta">Read on LinkedIn →</span>
+          <span class="post-cta">Read on LinkedIn</span>
         </a>
       }
     </div>

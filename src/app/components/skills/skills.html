@@ -1,18 +1,29 @@
-<section id="skills" class="section-divider">
+<section id="skills">
   <div class="section-inner">
     <app-section-heading
       index="03 — Skills"
-      title="Stack"
-      lead="Grouped by what each tool is actually for. Node size reflects day-to-day weight, not a fake percentage."
+      title="The stack"
+      lead="Grouped by what each tool is actually for. Bigger, bolder pills are the ones I use every day — no fake percentages."
     />
 
-    <div class="groups">
+    <div class="skills-bento">
+      <div class="group g-globe reveal" [appReveal]="0" appSpotlight>
+        <header class="group-head">
+          <h3>Everything, in orbit</h3>
+          <span class="drag-hint">Drag to spin ↻</span>
+        </header>
+        <app-skill-globe class="globe" [items]="allSkills()" />
+      </div>
+
       @for (group of groups(); track group.id; let gi = $index) {
-        <article class="group panel reveal" [appReveal]="gi" appTilt>
-          <h3>{{ group.title }}</h3>
+        <article class="group reveal" [class]="'g-' + group.id" [appReveal]="gi + 1" appSpotlight>
+          <header class="group-head">
+            <h3>{{ group.title }}</h3>
+            <span class="count">{{ group.items.length }}</span>
+          </header>
           <div class="items">
             @for (item of group.items; track item.name) {
-              <span class="node" [style.--w]="item.weight"><app-tech-icon [name]="item.name" />{{ item.name }}</span>
+              <span class="pill" [attr.data-w]="item.weight"><app-tech-icon [name]="item.name" />{{ item.name }}</span>
             }
           </div>
         </article>

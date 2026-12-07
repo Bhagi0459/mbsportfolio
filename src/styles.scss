@@ -1,55 +1,95 @@
 /* ============================================================
    Bhagya Sankar Maddela — Portfolio
-   Design concept: "Signal Field" — a constellation of connected
-   nodes and live pulses, drawn from Angular's own Signals
-   primitive, which is also this developer's core specialisation.
-   Single committed dark world; depth via parallax + glow, not
-   gradients or glass panels.
+   Design concept: "Cinematic bento" — a grid of rounded tiles on a
+   near-black stage, lit in gold with an ember-red highlight. Huge
+   editorial headlines, a live 3D AI core, 3D tilt on every tile, a
+   designer-tool "inspect" cursor, and a dark/light theme switch
+   (dark by default, follows the OS on first visit).
    ============================================================ */
 
 // ---- Design tokens ----------------------------------------------------
-:root {
+:root,
+[data-theme='dark'] {
   // Surfaces
-  --bg: #06070a;
-  --bg-elevated: #0b0d12;
-  --surface: #10131a;
-  --surface-2: #161a23;
-  --border: #1f2430;
-  --border-strong: #2b3140;
+  --bg: #070707;
+  --bg-elevated: #0d0d0c;
+  --surface: #121211;
+  --surface-2: #1a1a18;
+  --border: #25241f;
+  --border-strong: #37352d;
 
   // Text
-  --text: #edeff4;
-  --text-muted: #9199ac;
-  --text-faint: #5b6272;
+  --text: #f5f2ea;
+  --text-muted: #a5a196;
+  --text-faint: #6c695f;
 
-  // Accent — "signal" cyan + warm secondary, used sparingly
-  --accent: #4fe3d1;
-  --accent-strong: #8ff3e6;
-  --accent-rgb: 79, 227, 209;
-  --accent-2: #ffc369;
-  --accent-2-rgb: 255, 195, 105;
+  // Accents — gold is the brand, ember red is the "live" highlight
+  --accent: #f2c14e;
+  --accent-strong: #ffd97a;
+  --accent-rgb: 242, 193, 78;
+  --accent-ink: #1d1503;
+  --accent-2: #ff5a36;
+  --accent-2-rgb: 255, 90, 54;
+  --accent-2-ink: #ffffff;
 
-  // Semantic (kept separate from brand accent)
-  --ok: #6fd68a;
+  --inspect: #3b82f6;
+  --ok: #4ade80;
+  --spot: rgba(242, 193, 78, 0.12);
+  --grid-dot: rgba(255, 255, 255, 0.05);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -32px rgba(0, 0, 0, 0.85);
 
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f4f1e8;
+  --bg-elevated: #ebe7db;
+  --surface: #fffdf7;
+  --surface-2: #f3efe3;
+  --border: #e2dccb;
+  --border-strong: #cbc3ad;
+
+  --text: #15130e;
+  --text-muted: #5a554a;
+  --text-faint: #8f897a;
+
+  --accent: #b07d0a;
+  --accent-strong: #8c6206;
+  --accent-rgb: 176, 125, 10;
+  --accent-ink: #ffffff;
+  --accent-2: #e0401f;
+  --accent-2-rgb: 224, 64, 31;
+  --accent-2-ink: #ffffff;
+
+  --inspect: #2563eb;
+  --ok: #16a34a;
+  --spot: rgba(176, 125, 10, 0.08);
+  --grid-dot: rgba(0, 0, 0, 0.07);
+  --shadow: 0 1px 2px rgba(21, 19, 14, 0.04), 0 24px 48px -36px rgba(21, 19, 14, 0.25);
+
+  color-scheme: light;
+}
+
+:root {
   // Type
-  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   // Layout
-  --maxw: 1180px;
-  --gutter: clamp(20px, 5vw, 48px);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --maxw: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --gap: clamp(10px, 1.4vw, 16px);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
 
   // Motion
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 180ms;
   --dur-base: 480ms;
-  --dur-slow: 900ms;
+  --dur-slow: 800ms;
 }
 
 // ---- Reset --------------------------------------------------------------
@@ -61,7 +101,8 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  overflow-x: clip;
+  scroll-padding-top: 96px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,13 +121,34 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  // No overflow here: horizontal clipping lives on <html> (overflow-x: clip)
+  // so <body> doesn't become a scroll container and break position: sticky.
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+// Soft colour wash at the top of the page — gives the hero some depth
+// without a canvas or extra DOM.
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20vh 0 auto;
+  height: 80vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(40% 50% at 20% 30%, rgba(var(--accent-rgb), 0.18), transparent 70%),
+    radial-gradient(30% 40% at 85% 10%, rgba(var(--accent-2-rgb), 0.1), transparent 70%);
+  filter: blur(20px);
 }
 
 h1,
@@ -96,6 +158,7 @@ h4 {
   font-family: var(--font-display);
   margin: 0;
   text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -130,17 +193,25 @@ button {
 }
 
 ::selection {
-  background: rgba(79, 227, 209, 0.24);
-  color: var(--accent-strong);
+  background: var(--accent-2);
+  color: var(--accent-2-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 // ---- Layout primitives ---------------------------------------------------
+main {
+  position: relative;
+  z-index: 1;
+  // 3D tilts/entrances can poke past the edges; clip (not hidden) keeps
+  // them from widening the page without breaking position: sticky.
+  overflow-x: clip;
+}
+
 .section-inner {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -151,43 +222,140 @@ button {
 
 section {
   position: relative;
-  padding-block: clamp(72px, 10vw, 140px);
-}
-
-.section-divider {
-  border-top: 1px solid var(--border);
+  padding-block: clamp(56px, 8vw, 110px);
 }
 
 // ---- Reveal-on-scroll (paired with RevealDirective) -----------------------
+// Elements flip up out of the page in 3D as they scroll into view. Tiles
+// settle into their tilt transform (see .tile below) when revealed.
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
+  transform-origin: 50% 100%;
   transition:
     opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+    transform 1.1s var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
-.reveal.is-visible {
+.reveal:not(.is-visible) {
+  opacity: 0;
+  filter: blur(6px);
+  transform: perspective(1200px) translateY(60px) rotateX(-28deg) scale(0.94);
+}
+
+// ---- Bento tile (paired with SpotlightDirective) --------------------------
+// Every card on the site is a .tile. The directive writes --mx/--my as the
+// pointer moves, and the ::before layer paints a soft spotlight there.
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out),
+    transform 900ms var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+// While the pointer is on a tile, the tilt follows it closely with no delay.
+.tile.is-tilting {
+  transition:
+    transform 140ms var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  box-shadow:
+    var(--shadow),
+    0 30px 60px -30px rgba(var(--accent-rgb), 0.45);
+}
+
+// Glossy glare that slides across the tile as it tilts.
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.09) 45%,
+    rgba(255, 255, 255, 0.02) 55%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-position: var(--gx, 50%) 0;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.tile.is-tilting::after {
   opacity: 1;
-  transform: translateY(0);
 }
 
-// ---- Tilt surface (paired with TiltDirective) -----------------------------
-.tilt-surface {
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform var(--dur-fast) var(--ease-out);
-  transform-style: preserve-3d;
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -200px), var(--spot), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.tile:hover {
+  border-color: var(--border-strong);
+}
+
+.tile:hover::before {
+  opacity: 1;
+}
+
+.tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
 // ---- Shared building blocks -----------------------------------------------
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-muted);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .chip {
@@ -195,13 +363,14 @@ section {
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  font-size: 0.78rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--text);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .chip svg {
@@ -209,76 +378,79 @@ section {
   border-radius: 3px;
 }
 
+.stack-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.8rem 1.35rem;
   border-radius: 999px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9375rem;
+  line-height: 1;
   border: 1px solid transparent;
-  transform: perspective(700px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transform-style: preserve-3d;
   transition:
     transform var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
     background var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .btn:hover {
-  transform: perspective(700px) translateY(-3px) scale(1.02) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn svg {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(2px);
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #04211d;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
-  box-shadow:
-    0 16px 34px -10px rgba(79, 227, 209, 0.6),
-    0 0 0 1px rgba(79, 227, 209, 0.18);
+  box-shadow: 0 12px 28px -12px rgba(var(--accent-rgb), 0.7);
+}
+
+.btn-accent {
+  background: var(--accent-2);
+  color: var(--accent-2-ink);
+}
+
+.btn-accent:hover {
+  box-shadow: 0 12px 28px -12px rgba(var(--accent-2-rgb), 0.8);
 }
 
 .btn-ghost {
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
   border-color: var(--border-strong);
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent-strong);
-  box-shadow: 0 14px 30px -12px rgba(79, 227, 209, 0.32);
+  border-color: var(--text-faint);
 }
 
 .btn-sm {
-  padding: 0.65rem 1.15rem;
-  font-size: 0.875rem;
-}
-
-.btn-sm:hover {
-  transform: perspective(700px) translateY(-1px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-
-.btn-sm.btn-primary:hover {
-  box-shadow:
-    0 6px 16px -6px rgba(79, 227, 209, 0.5),
-    0 0 0 1px rgba(79, 227, 209, 0.18);
-}
-
-.btn-sm.btn-ghost:hover {
-  box-shadow: 0 6px 14px -8px rgba(79, 227, 209, 0.28);
-}
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
 }
 
 .visually-hidden {

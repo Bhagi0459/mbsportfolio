@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { PortfolioContentService } from '../../core/services/portfolio-content.service';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SpotlightDirective } from '../../shared/directives/spotlight.directive';
 import { SectionHeading } from '../../shared/components/section-heading/section-heading';
 import { TechIcon } from '../../shared/components/tech-icon/tech-icon';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [RevealDirective, SectionHeading, TechIcon],
+  imports: [RevealDirective, SpotlightDirective, SectionHeading, TechIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience.html',
   styleUrl: './experience.scss',

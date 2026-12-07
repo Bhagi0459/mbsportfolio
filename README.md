@@ -1,6 +1,6 @@
 # MBS Portfolio
 
-Personal portfolio site for Bhagya Sankar Maddela, Senior Angular Developer — experience, projects, skills, and technical writing in one place.
+Personal portfolio site for Bhagya Sankar Maddela, AI Full Stack Developer — experience, projects, skills, and technical writing in one place, laid out as an interactive 3D bento grid.
 
 **Live site:** [mbs-portfolio-app.vercel.app](https://mbs-portfolio-app.vercel.app/)
 
@@ -8,11 +8,12 @@ Deployed on **Vercel**.
 
 ## Sections
 
-- **Hero** — intro, with a boot-sequence intro animation on first visit
+- **Hero** — bento grid of intro tiles around an interactive 3D desk scene (Three.js: a laptop typing Angular + GenAI code, a desk lamp you can switch), a rotating "I build [ … ]" pill, a cinematic photo tile, and a tech marquee
+- **Manifesto** — a huge statement whose words light up as you scroll
 - **About** — background and education
 - **Experience** — work history
-- **Skills** — grouped tech stack
-- **Projects** — featured personal and enterprise work
+- **Skills** — grouped tech stack, with a draggable 3D skill globe
+- **Projects** — featured personal projects as cards that pin and stack on scroll, plus enterprise work
 - **Insights** — Angular Performance Series and other technical posts, sourced from LinkedIn
 - **Services** — freelance offerings
 - **Certifications**
@@ -21,7 +22,10 @@ Deployed on **Vercel**.
 ## Tech stack
 
 - Angular 20 — Standalone Components, Signals, zoneless change detection
+- Three.js — hero scene, lazy-loaded in its own chunk
 - RxJS
+
+Design: black, gold and ember palette with a dark/light switch; cursor spotlight + 3D tilt on every tile; 3D flip-up scroll reveals; a designer-tool "inspect" cursor that outlines and measures whatever you hover (desktop only).
 
 ## Documentation
 
@@ -36,7 +40,7 @@ src/app/
     data/          # portfolio content (experience, projects, insights, etc.)
     models/        # TypeScript interfaces
     services/      # app services
-  components/       # hero, about, experience, skills, projects, insights, services, certifications, contact, nav, footer, boot, ambient-background
+  components/       # hero, hero-scene, manifesto, inspect-overlay, about, experience, skills, skill-globe, projects, insights, services, certifications, contact, nav, footer
   shared/
     components/
     directives/

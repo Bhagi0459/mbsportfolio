@@ -28,8 +28,8 @@ tracks that read; when the signal's value later changes, only the things
 that actually read it get updated — not the whole page. Signals replace
 plain class properties (`this.foo = 'bar'`) for anything the UI needs to
 react to. In this project, both the static content (`PortfolioContentService`)
-and transient UI state (which accordion is open, whether the boot sequence
-finished) are signals.
+and transient UI state (which accordion is open, the current theme) are
+signals.
 
 ### `computed()`
 
@@ -46,8 +46,8 @@ rendering it, e.g. `readonly title = input.required<string>();` in
 ### `output()`
 
 The signals-based way for a component to emit an event to its parent,
-e.g. `BootSequence`'s `complete = output<void>()`, which `app.html` listens
-to with `(complete)="onBootComplete()"`.
+e.g. `complete = output<void>()` in a child, which a parent listens to
+with `(complete)="onComplete()"`. This app doesn't currently need one.
 
 ### Change detection
 
@@ -79,8 +79,8 @@ to an existing HTML element. This project has three:
 [`RevealDirective`](./frontend.md#revealdirective-appreveal) (fade-in on
 scroll), [`ScrollToDirective`](./frontend.md#scrolltodirective-ascrollto)
 (smooth in-page navigation), and
-[`TiltDirective`](./frontend.md#tiltdirective-apptilt) (pointer-following
-3D tilt).
+[`SpotlightDirective`](./frontend.md#spotlightdirective-appspotlight)
+(cursor spotlight and 3D tilt on bento tiles).
 
 ### `IntersectionObserver`
 
@@ -103,8 +103,7 @@ the component is gone.
 A CSS media feature that reflects an OS-level accessibility setting some
 users enable to reduce or disable animations (motion sickness, vestibular
 disorders, or just personal preference). This project checks it in
-JavaScript (to skip the boot sequence animation and directive-driven
-effects) and in CSS (`styles.scss` shortens all transitions/animations
+JavaScript (to freeze the 3D scenes and skip directive-driven effects) and in CSS (`styles.scss` shortens all transitions/animations
 globally when it's set).
 
 ### RxJS / Observable

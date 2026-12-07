@@ -1,7 +1,10 @@
 <footer class="site-footer">
-  <div class="section-inner inner">
-    <span>© {{ year }} {{ identity().name }}</span>
-    <span class="sep">{{ identity().location }}</span>
-    <a href="#home" appScrollTo="home">Back to top ↑</a>
+  <div class="section-inner">
+    <p class="giant" aria-hidden="true">{{ identity().name.split(' ')[0] }}<span>.</span></p>
+    <div class="inner">
+      <span>© {{ year }} {{ identity().name }}</span>
+      <span class="sep">Built with Angular &middot; {{ identity().location }}</span>
+      <a href="#home" appScrollTo="home" class="top-link">Back to top ↑</a>
+    </div>
   </div>
 </footer>

@@ -1,21 +1,15 @@
-<app-ambient-background />
-
-@if (!booted()) {
-  <app-boot-sequence (complete)="onBootComplete()" />
-}
-
-@if (booted()) {
-  <app-nav />
-  <main>
-    <app-hero />
-    <app-about />
-    <app-experience />
-    <app-skills />
-    <app-projects />
-    <app-insights />
-    <app-services />
-    <app-certifications />
-    <app-contact />
-  </main>
-  <app-site-footer />
-}
+<app-nav />
+<main>
+  <app-hero />
+  <app-manifesto />
+  <app-about />
+  <app-experience />
+  <app-skills />
+  <app-projects />
+  <app-insights />
+  <app-services />
+  <app-certifications />
+  <app-contact />
+</main>
+<app-site-footer />
+<app-inspect-overlay />
