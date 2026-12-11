@@ -11,7 +11,7 @@ import type {
 
 export const RESUME_URL = '/resumes/resume.pdf';
 /** Shown on the résumé tile — change it whenever you replace public/resumes/resume.pdf. */
-export const RESUME_UPDATED = 'Sep 2026';
+export const RESUME_UPDATED = 'Dec 2026';
 /** Places you're actively looking for roles in — shown in the hero and contact section. */
 export const OPEN_TO_LOCATIONS: readonly string[] = ['Hyderabad', 'Dubai', 'Germany'];
 
