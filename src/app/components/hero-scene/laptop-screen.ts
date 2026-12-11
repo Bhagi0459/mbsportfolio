@@ -32,7 +32,7 @@ const TERMINAL: readonly TermLine[] = [
   { text: '✔ SQL Server schema up to date', color: '#7fd99a' },
   { text: '$ dotnet run --project Api', color: '#e6e1d6' },
   { text: '✔ Now listening on http://localhost:5000', color: '#7fd99a' },
-  { text: '✦ GenAI service connected', color: '#f2c14e' },
+  { text: '✦ AI agent online · 3 tools registered', color: '#f2c14e' },
 ];
 
 const COLORS = {

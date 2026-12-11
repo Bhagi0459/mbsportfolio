@@ -47,9 +47,11 @@ export class Hero {
   /** Counts up from 0 once the hero has entered, filling the year track. */
   readonly yearsShown = signal(0);
 
-  readonly coreStack = ['Generative AI', 'Angular', 'TypeScript', '.NET', 'SQL Server', 'Power BI'];
+  readonly coreStack = ['Generative AI', 'Agentic AI', 'Angular', '.NET', 'SQL Server', 'Power BI'];
   readonly marqueeStack = [
     'Generative AI',
+    'Agentic AI',
+    'AI Agents',
     'LLM APIs',
     'Angular',
     'Signals',
@@ -72,6 +74,7 @@ export class Hero {
     '.NET REST APIs',
     'SQL Server data layers',
     'GenAI features',
+    'Agentic AI workflows',
     'Power BI dashboards',
   ];
   readonly wordIndex = signal(0);

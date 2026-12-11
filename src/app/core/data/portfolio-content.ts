@@ -18,14 +18,14 @@ export const OPEN_TO_LOCATIONS: readonly string[] = ['Hyderabad', 'Dubai', 'Germ
 export const IDENTITY = {
   name: 'Bhagya Sankar Maddela',
   role: 'AI Full Stack Developer',
-  positioning: 'AI full-stack developer — Generative AI features inside enterprise Angular and .NET applications over SQL Server, plus Power BI dashboards and legacy modernization across healthcare, financial services, and business administration.',
+  positioning: 'AI full-stack developer — Generative AI and agentic AI features inside enterprise Angular and .NET applications over SQL Server, plus Power BI dashboards and legacy modernization across healthcare, financial services, and business administration.',
   location: 'Hyderabad, India',
   availability: 'Open to new opportunities',
   yearsExperience: 5,
 } as const;
 
 export const ABOUT_PARAGRAPHS: readonly string[] = [
-  "I'm an AI Full Stack Developer at AvenDATA with 5+ years building enterprise web applications across US healthcare, financial-services, and business administration organizations. Today I bring Generative AI into enterprise products on an Angular, .NET, and SQL Server stack; my core strength is still Angular — including Signals and Standalone Components — paired with TypeScript, RxJS, and Angular Material/PrimeNG for polished, data-heavy interfaces.",
+  "I'm an AI Full Stack Developer at AvenDATA with 5+ years building enterprise web applications across US healthcare, financial-services, and business administration organizations. Today I bring Generative AI and agentic AI — LLM agents that reason, call tools and act on data — into enterprise products on an Angular, .NET, and SQL Server stack; my core strength is still Angular — including Signals and Standalone Components — paired with TypeScript, RxJS, and Angular Material/PrimeNG for polished, data-heavy interfaces.",
   'Recent work includes large Electronic Medical Record (EMR) modules, metadata-driven dynamic form builders that render forms and validation logic directly from database configuration, and Power BI dashboards embedded inside Angular applications. I also develop and integrate .NET REST APIs, write SQL Server queries and stored procedures, and have migrated legacy .NET and VB-based interfaces to modern Angular.',
   'Outside of client work, I ship personal projects end to end — Angular 19 on ASP.NET Core and PostgreSQL, containerized and deployed to the cloud — see Nimbus AI and CareerPilot below — and write about the Angular internals I use day to day.',
 ];
@@ -83,7 +83,9 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     title: 'AI & LLMs',
     items: [
       { name: 'Generative AI', weight: 5 },
+      { name: 'Agentic AI', weight: 4 },
       { name: 'LLM API integration', weight: 4 },
+      { name: 'AI agents & tool calling', weight: 3 },
       { name: 'Groq API', weight: 3 },
       { name: 'AI-driven reporting', weight: 3 },
     ],
